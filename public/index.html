@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f1e9" />
+    <title>Stock Sathi — Which Indian stocks look strongest today?</title>
+    <meta
+      name="description"
+      content="A simple daily screen of 100 well-known Indian stocks. Five plain-English tests, analyst views and fresh news give each stock a score out of 100."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top-picks">Skip to top picks</a>
+
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="/" aria-label="Stock Sathi home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6 17V12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M12 17V8.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M18 17V5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path
+                d="M5 9.5l4.5-3 4 1.5L18.5 4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                opacity=".85"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Stock Sathi</strong>
+            <small>Simple stock check for India</small>
+          </span>
+        </a>
+
+        <button id="refreshBtn" class="refresh-btn" type="button" aria-label="Refresh prices, scores and news">
+          <svg class="refresh-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M16.2 7.4A6.7 6.7 0 1 0 16.7 12"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M16.5 3.8v3.8h-3.8"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="refresh-label">Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Daily stock check · India</p>
+        <h1 id="hero-title">Which stocks look <em>strongest</em> today?</h1>
+        <p class="lede">
+          We run five simple checks on <strong id="heroCount">100</strong> well-known large and mid-cap
+          Indian stocks, add analyst views and fresh news, and give you one ranked list with a plain
+          reason for every pick.
+        </p>
+
+        <div class="stamp-row">
+          <div class="stamp" id="stamp">
+            <span class="pulse" aria-hidden="true"></span>
+            <div class="stamp-text">
+              <strong id="priceAsOf">Loading today's prices…</strong>
+              <span id="fetchedAt">Checking 100 stocks, analyst views and news. This takes a few seconds.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary" aria-label="Summary of today's scan">
+          <div class="stat">
+            <span class="stat-label">Stocks checked</span>
+            <strong class="stat-value" id="statChecked">—</strong>
+          </div>
+          <div class="stat stat-accent">
+            <span class="stat-label">Look strong</span>
+            <strong class="stat-value" id="statStrong">—</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Avg. score</span>
+            <strong class="stat-value"><span id="statAvg">—</span><small>/100</small></strong>
+          </div>
+        </div>
+
+        <p class="market-note" id="marketNote">
+          Five checks: price trend, 6-month momentum, profit growth, debt, and analyst + news view.
+        </p>
+      </section>
+
+      <div id="notice" class="notice" role="status" hidden></div>
+
+      <section class="section pulse-section" id="market-pulse" aria-labelledby="pulse-title">
+        <div class="section-head pulse-head">
+          <div>
+            <h2 id="pulse-title">Market pulse</h2>
+            <p class="section-sub">Fast headlines from the market. Updates every 60 seconds.</p>
+          </div>
+          <span class="live-badge" id="pulseBadge"><i aria-hidden="true"></i>Fast news</span>
+        </div>
+        <div class="pulse-card">
+          <p class="pulse-updated" id="newsUpdated">Loading latest headlines…</p>
+          <ul class="pulse-list" id="marketNews" aria-live="polite">
+            <li class="pulse-skeleton" aria-hidden="true"><span class="sk"></span><span class="sk sk-short"></span></li>
+            <li class="pulse-skeleton" aria-hidden="true"><span class="sk"></span><span class="sk sk-short"></span></li>
+            <li class="pulse-skeleton" aria-hidden="true"><span class="sk"></span><span class="sk sk-short"></span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="top-picks" aria-labelledby="picks-title">
+        <div class="section-head">
+          <div>
+            <h2 id="picks-title">Top 10 to consider</h2>
+            <p class="section-sub">Ranked from strongest to weakest score.</p>
+          </div>
+        </div>
+
+        <div class="cards" id="picks" aria-live="polite" aria-busy="true">
+          <div class="stock-card skeleton-card" aria-hidden="true">
+            <div class="sk-head">
+              <span class="sk sk-rank"></span>
+              <div class="sk-stack"><span class="sk sk-title"></span><span class="sk sk-sub"></span></div>
+              <span class="sk sk-ring"></span>
+            </div>
+            <div class="sk-quote">
+              <span class="sk sk-pill"></span>
+              <div class="sk-stack sk-right"><span class="sk sk-price"></span><span class="sk sk-change"></span></div>
+            </div>
+            <div class="sk-lines"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+          </div>
+          <div class="stock-card skeleton-card" aria-hidden="true">
+            <div class="sk-head">
+              <span class="sk sk-rank"></span>
+              <div class="sk-stack"><span class="sk sk-title"></span><span class="sk sk-sub"></span></div>
+              <span class="sk sk-ring"></span>
+            </div>
+            <div class="sk-quote">
+              <span class="sk sk-pill"></span>
+              <div class="sk-stack sk-right"><span class="sk sk-price"></span><span class="sk sk-change"></span></div>
+            </div>
+            <div class="sk-lines"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+          </div>
+          <div class="stock-card skeleton-card" aria-hidden="true">
+            <div class="sk-head">
+              <span class="sk sk-rank"></span>
+              <div class="sk-stack"><span class="sk sk-title"></span><span class="sk sk-sub"></span></div>
+              <span class="sk sk-ring"></span>
+            </div>
+            <div class="sk-quote">
+              <span class="sk sk-pill"></span>
+              <div class="sk-stack sk-right"><span class="sk sk-price"></span><span class="sk sk-change"></span></div>
+            </div>
+            <div class="sk-lines"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="all-stocks-section" aria-labelledby="all-title" hidden>
+        <details class="all-stocks" id="allStocksDetails">
+          <summary class="all-summary">
+            <div>
+              <h2 id="all-title">All <span id="allCount">100</span> stocks</h2>
+              <p class="section-sub">The full ranking. Tap to open or close.</p>
+            </div>
+            <span class="all-toggle" aria-hidden="true">
+              <span class="all-open-label">Show list</span>
+              <span class="all-close-label">Hide list</span>
+              <svg viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </summary>
+          <div class="all-list" id="allStocks"></div>
+        </details>
+      </section>
+
+      <section class="section" id="rejected-section" aria-labelledby="rejected-title" hidden>
+        <div class="section-head">
+          <div>
+            <h2 id="rejected-title">Why some stocks scored low</h2>
+            <p class="section-sub">The weakest scores today, with the signals that pulled them down.</p>
+          </div>
+        </div>
+        <div class="reject-list" id="rejected"></div>
+      </section>
+
+      <section class="section" aria-labelledby="how-title">
+        <div class="how-card">
+          <div class="how-head">
+            <p class="eyebrow eyebrow-dark"><span class="eyebrow-line" aria-hidden="true"></span>How this works</p>
+            <h2 id="how-title">Five simple tests. One score out of 100.</h2>
+            <p class="how-intro">
+              Each test gives up to 20 points. The higher the total, the more the signals line up in
+              the stock's favour today.
+            </p>
+          </div>
+
+          <div class="methods">
+            <div class="method">
+              <div class="method-top">
+                <span class="method-num">1</span>
+                <h3>Price trend</h3>
+                <span class="method-pts">20 pts</span>
+              </div>
+              <p>
+                Is the price above its 50-day and 200-day average? These are the average closing
+                prices over the last 50 and 200 trading days. A price above both usually means buyers
+                are in control.
+              </p>
+            </div>
+            <div class="method">
+              <div class="method-top">
+                <span class="method-num">2</span>
+                <h3>6-month momentum</h3>
+                <span class="method-pts">20 pts</span>
+              </div>
+              <p>
+                Did the stock go up over the last six months? Did it do better than the Nifty 50? We
+                want both. Beating the index is a sign the stock has real strength behind it.
+              </p>
+            </div>
+            <div class="method">
+              <div class="method-top">
+                <span class="method-num">3</span>
+                <h3>Profit growth</h3>
+                <span class="method-pts">20 pts</span>
+              </div>
+              <p>
+                Did profit in the latest quarter go up from the same quarter a year ago? Growing
+                profit is a good sign. A fall in profit costs points. If quarterly numbers are
+                missing, we use the latest full year instead.
+              </p>
+            </div>
+            <div class="method">
+              <div class="method-top">
+                <span class="method-num">4</span>
+                <h3>Debt check</h3>
+                <span class="method-pts">20 pts</span>
+              </div>
+              <p>
+                How much does the company borrow compared with its net worth? Lower is safer. Banks,
+                lenders and insurers get a neutral score here, because borrowing is a normal part of
+                their business.
+              </p>
+            </div>
+            <div class="method method-wide">
+              <div class="method-top">
+                <span class="method-num">5</span>
+                <h3>Analyst &amp; news view</h3>
+                <span class="method-pts">20 pts</span>
+              </div>
+              <p>
+                What do analysts who follow the company say? We use their average rating and target
+                price for up to 14 points. Then we check recent headlines for up to 6 points: do they
+                sound mostly positive, negative, mixed or neutral? The news check is a simple keyword
+                count on headlines, not a full reading of each article.
+              </p>
+            </div>
+          </div>
+
+          <div class="guide" aria-label="Score guide">
+            <span class="guide-label">Score guide</span>
+            <span class="guide-item"><i class="dot strong" aria-hidden="true"></i><strong>70–100</strong> Looks strong</span>
+            <span class="guide-item"><i class="dot watch" aria-hidden="true"></i><strong>45–69</strong> Watch it</span>
+            <span class="guide-item"><i class="dot avoid" aria-hidden="true"></i><strong>0–44</strong> Avoid</span>
+          </div>
+
+          <p class="how-small">
+            A high score means the five signals look good today. It does not mean the stock is cheap,
+            or that its price cannot fall. Scores compare stocks with each other.
+          </p>
+
+          <div class="how-source">
+            <strong>Where the numbers come from</strong>
+            <span>
+              Prices and quarterly or annual results come from Yahoo Finance public data. Analyst
+              ratings also come from Yahoo Finance. Company news comes from Google News RSS. Market
+              headlines come from Economic Times, Mint and Google News RSS. Scores are cached for
+              10 minutes. Fast news updates every 60 seconds, and Refresh checks everything again.
+              Free data can be delayed or wrong.
+            </span>
+          </div>
+
+          <div class="disclaimer">
+            <span class="disclaimer-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M10 2.8l6.8 2.6v4.4c0 3.8-2.6 6.4-6.8 7.4-4.2-1-6.8-3.6-6.8-7.4V5.4L10 2.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M10 7v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="10" cy="12.8" r="1" fill="currentColor" />
+              </svg>
+            </span>
+            <div>
+              <strong>This is an information tool, not financial advice.</strong>
+              <p>
+                Stock Sathi only ranks stocks from public data. Analyst views are the average of
+                analysts who cover the company, and they can be wrong. News tone is a simple keyword
+                check on headlines. The app does not know your goals, taxes or risk. It does not
+                connect to a broker and cannot place real orders. Check prices on NSE or BSE, and talk
+                to a registered financial adviser before you invest.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer shell">
+      <span>Stock Sathi · Built for Pratik</span>
+      <span>Information only · No real orders</span>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PratiStock engine</title>
+  </head>
+  <body>
+    <script type="module">
+      import { loadDashboard, loadMarketNews } from './native-engine.js';
+
+      function send(requestId, result) {
+        if (window.StockSathiNative && typeof window.StockSathiNative.engineResult === 'function') {
+          window.StockSathiNative.engineResult(String(requestId), JSON.stringify(result));
+        }
+      }
+
+      window.__stockSathiFetchDashboard = function (requestId, force) {
+        loadDashboard({ force: Boolean(force) })
+          .then((data) => send(requestId, { ok: true, data }))
+          .catch((error) =>
+            send(requestId, {
+              ok: false,
+              error: error && error.message ? error.message : 'Could not load stock data.'
+            })
+          );
+      };
+
+      window.__stockSathiFetchNews = function (requestId, force) {
+        loadMarketNews({ force: Boolean(force) })
+          .then((data) => send(requestId, { ok: true, data }))
+          .catch((error) =>
+            send(requestId, {
+              ok: false,
+              error: error && error.message ? error.message : 'Could not load market news.'
+            })
+          );
+      };
+
+      if (window.StockSathiNative && typeof window.StockSathiNative.engineReady === 'function') {
+        window.StockSathiNative.engineReady();
+      }
+    </script>
+  </body>
+</html>

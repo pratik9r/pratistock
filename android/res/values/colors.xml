@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_bg">#0A0F1E</color>
+    <color name="app_ink">#F4F7FF</color>
+    <color name="muted">#8E9BBB</color>
+    <color name="card">#131C34</color>
+    <color name="brand">#6D7CFF</color>
+    <color name="brand_dark">#0A1022</color>
+    <color name="accent">#3DDC97</color>
+    <color name="ic_launcher_background">#312E81</color>
+</resources>
